@@ -1,0 +1,96 @@
+/* Marina Yachts — modern design layer (local variant).
+   Inspired by the clean brokerage look: neutral off-white, geometric sans,
+   bold uppercase display type with a gold accent, solid buttons, lifted cards.
+   Marina's own navy (#011E31) and gold (#C9A14D) stay the brand colours. */
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:300 800;font-display:swap;
+  src:url(/_modern/fonts/montserrat-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:300 800;font-display:swap;
+  src:url(/_modern/fonts/montserrat-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--my-gold:#C9A14D;--my-gold-d:#B08A3C;--my-navy:#011E31;--my-bg:#F6F5F2;--my-ink:#111417;
+  --my-ease:cubic-bezier(.2,.7,.2,1)}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+
+/* Display headings (tagged by modern.js when >= 26px) */
+.my-display{text-transform:uppercase!important;font-weight:700!important;letter-spacing:-.01em!important;line-height:1.08!important}
+.my-display .my-accent{color:var(--my-gold)!important}
+.my-display.my-on-dark{color:#fff!important}
+.my-display.my-on-light{color:var(--my-navy)!important}
+
+/* Buttons */
+.elementor-button{font-family:'Montserrat',sans-serif!important;text-transform:uppercase!important;font-size:12.5px!important;
+  font-weight:600!important;letter-spacing:.14em!important;line-height:1.2!important;border-radius:6px!important;
+  padding:16px 34px!important;transition:background-color .2s ease,color .2s ease,box-shadow .25s ease,transform .25s var(--my-ease)!important}
+.elementor-button.my-btn-gold{background:var(--my-gold)!important;color:#fff!important;border-color:var(--my-gold)!important}
+.elementor-button.my-btn-gold:hover{background:var(--my-gold-d)!important}
+.elementor-button:hover{box-shadow:0 10px 26px rgba(1,30,49,.18)}
+.elementor-button .elementor-button-text{font:inherit!important;letter-spacing:inherit!important}
+
+/* Listing cards (yachts, destinations) */
+.jet-listing-grid__item .jet-engine-listing-overlay-wrap > .elementor > .e-con,
+.jet-listing-grid__item > .elementor > .e-con{border-radius:10px!important;overflow:hidden;
+  box-shadow:0 1px 2px rgba(17,20,23,.04),0 12px 32px rgba(17,20,23,.07);
+  transition:transform .4s var(--my-ease),box-shadow .4s var(--my-ease)}
+.jet-listing-grid__item .jet-engine-listing-overlay-wrap > .elementor > .e-con:not(.my-has-img){background-color:#fff!important}
+.my-card-title{color:var(--my-navy)!important;font-weight:600!important;letter-spacing:.01em}
+@media (hover:hover){
+  .jet-listing-grid__item:hover .jet-engine-listing-overlay-wrap > .elementor > .e-con,
+  .jet-listing-grid__item:hover > .elementor > .e-con{transform:translateY(-4px);
+    box-shadow:0 2px 4px rgba(17,20,23,.05),0 22px 48px rgba(17,20,23,.12)}
+}
+
+/* Header: dark glass once the page scrolls */
+.elementor-location-header .elementor-sticky--effects{background:rgba(1,30,49,.86)!important;
+  -webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px);
+  box-shadow:0 3px 45px rgba(0,0,0,.15)}
+.elementor-location-header .elementor-nav-menu--main .elementor-item{font-family:'Montserrat',sans-serif!important;
+  text-transform:uppercase;font-size:12px!important;font-weight:500!important;letter-spacing:.14em!important}
+
+@media (prefers-reduced-motion:reduce){
+  .jet-listing-grid__item *, .elementor-button{transition:none!important;transform:none!important}
+}
+
+/* ---------- Header on every width ----------
+   The original has no tablet settings (768-1024px): logo fills the screen, menu falls off. */
+.elementor-location-header .elementor-element-906a325 .elementor-heading-title{font-weight:700!important;text-transform:uppercase;
+  font-size:19px!important;line-height:1.1!important;white-space:nowrap;letter-spacing:.01em}
+@media (max-width:1024px){
+  .elementor-location-header .elementor-element-77aa762{position:relative;z-index:20}
+  .elementor-location-header .elementor-element-362c66b{--padding-top:0px;--padding-bottom:0px}
+  .elementor-location-header .elementor-element-362c66b,
+  .elementor-location-header .elementor-element-362c66b > .e-con-inner{flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:space-between!important}
+  .elementor-location-header .elementor-element-0692d5b{width:auto!important;flex:1 1 auto!important;flex-direction:row!important;
+    flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;padding:0!important;min-width:0}
+  .elementor-location-header .elementor-element-27649e0{order:-1!important;flex:0 0 48px!important;width:48px!important;max-width:48px!important}
+  .elementor-location-header .elementor-element-906a325{flex:0 1 auto!important;width:auto!important;padding:0!important}
+  .elementor-location-header .elementor-element-def91c3{flex:0 0 40px!important;width:40px!important;max-width:40px!important}
+}
+@media (min-width:768px) and (max-width:1024px){
+  .elementor-location-header .elementor-element-362c66b{--padding-left:24px;--padding-right:24px}
+  .elementor-location-header .elementor-element-def91c3 .elementor-nav-menu--main{display:none!important}
+  .elementor-location-header .elementor-element-def91c3 .elementor-menu-toggle{display:flex!important}
+  .elementor-location-header .elementor-element-def91c3 nav.elementor-nav-menu--dropdown{display:block!important}
+}
+/* Narrow desktops: keep the menu on one line */
+@media (min-width:1025px) and (max-width:1320px){
+  .elementor-location-header .elementor-element-13eca78 .elementor-nav-menu--main .elementor-item{font-size:11.5px!important;
+    letter-spacing:.07em!important;padding-left:10px!important;padding-right:10px!important;margin-inline:0!important}
+  .elementor-location-header .elementor-element-13eca78 .elementor-nav-menu--main .elementor-nav-menu{flex-wrap:nowrap;white-space:nowrap}
+}
+
+/* ---------- Locations: Marbella, Mallorca, Ibiza (see tools/locations.py) ---------- */
+.my-locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:900px;margin-inline:auto}
+.my-loc-item,.my-loc-item > .elementor{width:100%;min-width:0;margin:0;padding:0}
+.my-loc{position:relative;display:flex!important;align-items:flex-end;justify-content:center;width:100%;height:210px;padding:18px!important;
+  background-size:cover;background-position:center}
+.my-loc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,30,49,0) 35%,rgba(1,30,49,.82) 100%)}
+.my-loc__name{position:relative;margin:0;color:#fff;font:600 17px/1.25 'Montserrat',sans-serif;text-align:center;letter-spacing:.01em}
+.my-loc__link{position:absolute;inset:0;z-index:4}
+.my-loc__link:focus-visible{outline:3px solid var(--my-gold);outline-offset:-3px;border-radius:10px}
+.elementor-widget-jet-listing-grid:has(.my-locs){width:100%!important;max-width:min(900px,92vw)!important;margin-inline:auto!important}
+@media (max-width:767px){.my-locs{grid-template-columns:1fr;gap:14px}.my-loc{height:170px}}
+/* /charter-destinations/: titles sit on photos, so always white */
+:is(#marbella,#ibiza,#mallorca) .my-display.my-on-light{color:#fff!important}

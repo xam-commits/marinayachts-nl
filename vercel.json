@@ -1,0 +1,126 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/dubai",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/mykonos",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/monaco",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/french-riviera",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/sardinia",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/croatia",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/amalfi-south-italy",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/bahamas",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/bvi",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/phuket-andaman",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/maldives",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/dubai/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/mykonos/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/monaco/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/french-riviera/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/sardinia/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/croatia/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/amalfi-south-italy/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/bahamas/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/bvi/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/phuket-andaman/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    },
+    {
+      "source": "/maldives/",
+      "destination": "/charter-destinations/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
