@@ -39,6 +39,10 @@
 .my-fx .my-display .my-accent{background:linear-gradient(110deg,#B08A3C 0%,#C9A14D 35%,#F0D58E 50%,#C9A14D 65%,#B08A3C 100%);
   background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;
   -webkit-text-fill-color:transparent;animation:my-sheen 7s linear infinite}
+/* Safari cannot clip a background to words that are animated one by one (page-top titles):
+   the gold word became invisible there, so it gets a solid colour */
+.my-fx .my-display.my-split .my-accent{background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:#E0B95F!important;-webkit-text-fill-color:currentColor;animation:none}
 @keyframes my-sheen{from{background-position:100% 0}to{background-position:-160% 0}}
 
 /* ---------- Scroll reveal ---------- */
