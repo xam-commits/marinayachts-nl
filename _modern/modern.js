@@ -51,8 +51,22 @@
     (root.querySelectorAll ? root : document).querySelectorAll('.elementor-heading-title, .jet-listing-dynamic-field__content, .elementor-widget-text-editor h1, .elementor-widget-text-editor h2').forEach(heading);
     (root.querySelectorAll ? root : document).querySelectorAll('.elementor-button').forEach(button);
   }
+  // safety net: Elementor's entrance animation sometimes never fires (sticky sections);
+  // anything on screen for over a second must be visible
+  function reveal() {
+    if (!window.IntersectionObserver) { document.querySelectorAll('.elementor-invisible').forEach(function (e) { e.classList.remove('elementor-invisible'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        setTimeout(function () { en.target.classList.remove('elementor-invisible'); }, 1200);
+      });
+    });
+    document.querySelectorAll('.elementor-invisible').forEach(function (e) { io.observe(e); });
+  }
   function start() {
     run(document);
+    reveal();
     new MutationObserver(function (ms) {
       ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) run(n); }); });
     }).observe(document.body, { childList: true, subtree: true });

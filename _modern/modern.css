@@ -94,3 +94,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 @media (max-width:767px){.my-locs{grid-template-columns:1fr;gap:14px}.my-loc{height:170px}}
 /* /charter-destinations/: titles sit on photos, so always white */
 :is(#marbella,#ibiza,#mallorca) .my-display.my-on-light{color:#fff!important}
+
+/* yacht cards: hide a label ("Year:") when its value is empty */
+.jet-listing-grid__item .e-con:has(> .elementor-widget-heading):has(> .elementor-widget-jet-listing-dynamic-field):not(:has(.jet-listing-dynamic-field__content:not(:empty))){display:none!important}
+.elementor-heading-title:empty{display:none}
