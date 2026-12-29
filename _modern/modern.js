@@ -8,6 +8,9 @@
       var cs = getComputedStyle(e), c = rgb(cs.backgroundColor);
       if (e.querySelector(':scope > .elementor-background-video-container, :scope > .elementor-background-slideshow, :scope > .elementor-background-overlay')) return 'image';
       if (cs.backgroundImage !== 'none' && !c) return 'image';
+      // Elementor paints the colour overlay of a section on ::before
+      var ov = getComputedStyle(e, '::before'), oc = rgb(ov.backgroundColor);
+      if (ov.content !== 'none' && ov.position === 'absolute' && oc && (oc.length < 4 ? 1 : oc[3]) * parseFloat(ov.opacity) > 0.5) return lum(oc) < 0.45 ? 'dark' : 'light';
       if (c && (c.length < 4 || c[3] > 0.5)) return lum(c) < 0.45 ? 'dark' : 'light';
       if (cs.backgroundImage !== 'none') return 'image';
     }
