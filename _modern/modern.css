@@ -1,28 +1,19 @@
-/* Marina Yachts — modern design layer (local variant).
-   Inspired by the clean brokerage look: neutral off-white, geometric sans,
-   bold uppercase display type with a gold accent, solid buttons, lifted cards.
-   Marina's own navy (#011E31) and gold (#C9A14D) stay the brand colours. */
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:300 800;font-display:swap;
-  src:url(/_modern/fonts/montserrat-latin.woff2) format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:300 800;font-display:swap;
-  src:url(/_modern/fonts/montserrat-latin-ext.woff2) format('woff2');
-  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-
-:root{--my-gold:#C9A14D;--my-gold-d:#B08A3C;--my-navy:#011E31;--my-bg:#F6F5F2;--my-ink:#111417;
+/* Marina Yachts — design layer on the .com look (Jack, 30 Dec 2026):
+   Sandford Reserve for headings and buttons, Blauer Nue for text, cream #F5EEDF,
+   navy #011E31, gold #C9A14D; plus solid buttons and lifted cards. */
+:root{--my-gold:#C9A14D;--my-gold-d:#B08A3C;--my-navy:#011E31;--my-bg:#F5EEDF;--my-head:'Sandford Reserve',Georgia,serif;--my-body:'Blauer Nue',-apple-system,'Helvetica Neue',sans-serif;--my-ink:#111417;
   --my-ease:cubic-bezier(.2,.7,.2,1)}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 
 /* Display headings (tagged by modern.js when >= 26px) */
-.my-display{text-transform:uppercase!important;font-weight:700!important;letter-spacing:-.01em!important;line-height:1.08!important}
-.my-display .my-accent{color:var(--my-gold)!important}
+.my-display{font-weight:400!important;line-height:1.12!important}
 .my-display.my-on-dark{color:#fff!important}
 .my-display.my-on-light{color:var(--my-navy)!important}
 
 /* Buttons */
-.elementor-button{font-family:'Montserrat',sans-serif!important;text-transform:uppercase!important;font-size:12.5px!important;
-  font-weight:600!important;letter-spacing:.14em!important;line-height:1.2!important;border-radius:6px!important;
-  padding:16px 34px!important;transition:background-color .2s ease,color .2s ease,box-shadow .25s ease,transform .25s var(--my-ease)!important}
+.elementor-button{font-family:var(--my-head)!important;text-transform:none!important;font-size:18px!important;
+  font-weight:400!important;letter-spacing:.02em!important;line-height:1.2!important;border-radius:6px!important;
+  padding:14px 32px!important;transition:background-color .2s ease,color .2s ease,box-shadow .25s ease,transform .25s var(--my-ease)!important}
 .elementor-button.my-btn-gold{background:var(--my-gold)!important;color:#fff!important;border-color:var(--my-gold)!important}
 .elementor-button.my-btn-gold:hover{background:var(--my-gold-d)!important}
 .elementor-button:hover{box-shadow:0 10px 26px rgba(1,30,49,.18)}
@@ -34,7 +25,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   box-shadow:0 1px 2px rgba(17,20,23,.04),0 12px 32px rgba(17,20,23,.07);
   transition:transform .4s var(--my-ease),box-shadow .4s var(--my-ease)}
 .jet-listing-grid__item .jet-engine-listing-overlay-wrap > .elementor > .e-con:not(.my-has-img){background-color:#fff!important}
-.my-card-title{color:var(--my-navy)!important;font-weight:600!important;letter-spacing:.01em}
+.my-card-title{color:var(--my-navy)!important;font-weight:400!important;letter-spacing:.01em}
 @media (hover:hover){
   .jet-listing-grid__item:hover .jet-engine-listing-overlay-wrap > .elementor > .e-con,
   .jet-listing-grid__item:hover > .elementor > .e-con{transform:translateY(-4px);
@@ -45,8 +36,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .elementor-location-header .elementor-sticky--effects{background:rgba(1,30,49,.86)!important;
   -webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px);
   box-shadow:0 3px 45px rgba(0,0,0,.15)}
-.elementor-location-header .elementor-nav-menu--main .elementor-item{font-family:'Montserrat',sans-serif!important;
-  text-transform:uppercase;font-size:12px!important;font-weight:500!important;letter-spacing:.14em!important}
+.elementor-location-header .elementor-nav-menu--main .elementor-item{font-family:var(--my-head)!important;
+  font-size:19px!important;font-weight:400!important}
 
 @media (prefers-reduced-motion:reduce){
   .jet-listing-grid__item *, .elementor-button{transition:none!important;transform:none!important}
@@ -54,8 +45,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 
 /* ---------- Header on every width ----------
    The original has no tablet settings (768-1024px): logo fills the screen, menu falls off. */
-.elementor-location-header .elementor-element-906a325 .elementor-heading-title{font-weight:700!important;text-transform:uppercase;
-  font-size:19px!important;line-height:1.1!important;white-space:nowrap;letter-spacing:.01em}
+.elementor-location-header .elementor-element-906a325 .elementor-heading-title{font-weight:400!important;
+  font-size:22px!important;line-height:1.1!important;white-space:nowrap}
 @media (max-width:1024px){
   .elementor-location-header .elementor-element-77aa762{position:relative;z-index:20}
   .elementor-location-header .elementor-element-362c66b{--padding-top:0px;--padding-bottom:0px}
@@ -76,25 +67,84 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 }
 /* Narrow desktops: keep the menu on one line */
 @media (min-width:1025px) and (max-width:1320px){
-  .elementor-location-header .elementor-element-13eca78 .elementor-nav-menu--main .elementor-item{font-size:11.5px!important;
-    letter-spacing:.07em!important;padding-left:10px!important;padding-right:10px!important;margin-inline:0!important}
+  .elementor-location-header .elementor-element-13eca78 .elementor-nav-menu--main .elementor-item{font-size:17px!important;
+    padding-left:10px!important;padding-right:10px!important;margin-inline:0!important}
   .elementor-location-header .elementor-element-13eca78 .elementor-nav-menu--main .elementor-nav-menu{flex-wrap:nowrap;white-space:nowrap}
 }
 
-/* ---------- Locations: Marbella, Mallorca, Ibiza (see tools/locations.py) ---------- */
+/* ---------- Spain / French Riviera / Other destinations (see tools/jack.py) ---------- */
 .my-locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:900px;margin-inline:auto}
 .my-loc-item,.my-loc-item > .elementor{width:100%;min-width:0;margin:0;padding:0}
 .my-loc{position:relative;display:flex!important;align-items:flex-end;justify-content:center;width:100%;height:210px;padding:18px!important;
   background-size:cover;background-position:center}
 .my-loc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,30,49,0) 35%,rgba(1,30,49,.82) 100%)}
-.my-loc__name{position:relative;margin:0;color:#fff;font:600 17px/1.25 'Montserrat',sans-serif;text-align:center;letter-spacing:.01em}
+.my-loc__name{position:relative;margin:0;color:#fff;font:400 26px/1.2 var(--my-head);text-align:center}
+.my-loc__t{position:relative;text-align:center}
+.my-loc__sub{display:block;margin-top:4px;color:#fff;font:400 15px/1.3 var(--my-body)}
 .my-loc__link{position:absolute;inset:0;z-index:4}
 .my-loc__link:focus-visible{outline:3px solid var(--my-gold);outline-offset:-3px;border-radius:10px}
 .elementor-widget-jet-listing-grid:has(.my-locs){width:100%!important;max-width:min(900px,92vw)!important;margin-inline:auto!important}
 @media (max-width:767px){.my-locs{grid-template-columns:1fr;gap:14px}.my-loc{height:170px}}
 /* /charter-destinations/: titles sit on photos, so always white */
-:is(#marbella,#ibiza,#mallorca) .my-display.my-on-light{color:#fff!important}
+.my-dest > .e-con:first-child .my-display{color:#fff!important}
 
 /* yacht cards: hide a label ("Year:") when its value is empty */
 .jet-listing-grid__item .e-con:has(> .elementor-widget-heading):has(> .elementor-widget-jet-listing-dynamic-field):not(:has(.jet-listing-dynamic-field__content:not(:empty))){display:none!important}
 .elementor-heading-title:empty{display:none}
+
+/* ---------- Groups on the Destinations page ---------- */
+.my-group{padding:64px 20px 26px;text-align:center;scroll-margin-top:70px}
+.my-group h2{margin:0;color:var(--my-navy);font:400 40px/1.15 var(--my-head)}
+.my-dest{scroll-margin-top:80px}
+@media (max-width:767px){.my-group{padding:44px 16px 18px}.my-group h2{font-size:30px}}
+
+/* ---------- Yacht card: one size on every page ---------- */
+.yc-item{height:auto}
+.yc-item > .elementor{height:100%}
+.yc-item > .elementor > .yc.e-con{position:relative;display:flex!important;flex-direction:column;height:100%;width:100%;padding:0!important;background:#fff;gap:0}
+.yc .yc-img{height:240px;overflow:hidden;background:#e6dfd0;flex:none}
+.elementor .yc .yc-img img{width:100%;height:100%;max-width:none;object-fit:cover;display:block}
+.yc-b{display:flex;flex-direction:column;flex:1;padding:18px 18px 18px;text-align:center;color:var(--my-navy);font-family:var(--my-body)}
+.yc-n{font:400 23px/1.2 var(--my-head);min-height:1.2em}
+.yc-l{display:flex;align-items:center;justify-content:center;gap:6px;min-height:21px;margin-top:6px;font-size:15px;line-height:1.35}
+.yc-l svg{width:10px;height:13px;fill:var(--my-gold);flex:none}
+.yc-m{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;min-height:24px;margin:12px 0 16px;padding-top:12px;border-top:1px solid rgba(201,161,77,.45);font-size:16px}
+.yc-m b{color:#8A6A24}
+.yc-p{margin-top:auto;padding:10px;border-radius:6px;background:var(--my-gold);color:#fff;font:400 19px/1.25 var(--my-head)}
+.yc-a{position:absolute;inset:0;z-index:5}
+.yc-a:focus-visible{outline:3px solid var(--my-navy);outline-offset:-3px;border-radius:10px}
+.jet-listing-grid__items:not(.swiper-wrapper) > .yc-item{display:block}
+.swiper-wrapper > .yc-item{height:auto!important}
+.yc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;width:100%}
+.yc-grid.yc-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.yc-grid .yc-item{width:auto;max-width:none;padding:0;margin:0}
+@media (max-width:1200px){.yc-grid.yc-4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1024px){.yc-grid,.yc-grid.yc-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.yc-grid,.yc-grid.yc-4{grid-template-columns:1fr}}
+
+/* ---------- Filter on Charter and Yachts for sale ---------- */
+#my-fleet{width:100%;scroll-margin-top:90px}
+.yf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end;min-height:112px;margin:0 0 18px;padding:20px;
+  background:#fff;border-radius:10px;box-shadow:0 12px 32px rgba(17,20,23,.07)}
+.yf-f{display:block;min-width:0;color:var(--my-navy);font-family:var(--my-body)}
+.yf-f span{display:block;margin-bottom:5px;font:400 16px/1.2 var(--my-head)}
+.yf select,.yf input{box-sizing:border-box;width:100%;height:46px;padding:0 12px;border:1px solid rgba(1,30,49,.35);border-radius:6px;background-color:#fff;
+  color:var(--my-navy);font:400 16px/1.2 -apple-system,'Helvetica Neue',Arial,sans-serif}
+.yf select:focus-visible,.yf input:focus-visible,.yf-x:focus-visible{outline:2px solid var(--my-gold);outline-offset:1px}
+.yf .yf-x{height:46px;padding:0 18px;border:1px solid var(--my-navy);border-radius:6px;background:transparent;color:var(--my-navy);font:400 17px/1 var(--my-head);cursor:pointer}
+.yf .yf-x:hover{background:var(--my-navy);color:#fff}
+.yf-note{grid-column:1/-1;margin:0;color:var(--my-navy);font:400 16px/1.4 var(--my-body)}
+.yf-note a{color:var(--my-navy);text-decoration:underline}
+.yf-count{margin:0 0 18px;color:var(--my-navy);font:400 20px/1.3 var(--my-head);text-align:center}
+.yf-more{margin-top:34px;text-align:center}
+.yf-more[hidden]{display:none}
+@media (max-width:640px){.yf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}.yf .yf-x{grid-column:1/-1}}
+
+/* ---------- Pictures and clips that replace the YouTube videos ---------- */
+.my-still,.my-clip{width:100%}
+.my-still img,.my-clip video{display:block;width:100%;aspect-ratio:9/16;max-height:560px;object-fit:cover;border-radius:10px}
+.my-clip video{aspect-ratio:16/9;max-height:none;background:#011E31}
+/* Safari: no play button over a background video; the still image shows instead */
+.elementor-background-video-hosted::-webkit-media-controls-start-playback-button,.elementor-background-video-hosted::-webkit-media-controls{display:none!important;-webkit-appearance:none}
+.elementor-background-video-hosted.my-still-only{visibility:hidden}
+.elementor-icon-list-item a{color:inherit}

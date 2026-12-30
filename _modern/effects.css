@@ -35,11 +35,6 @@
   border-radius:2px;background:#C9A14D;animation:my-cue 1.8s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes my-cue{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
 
-/* Accent words: solid gold. A text-clipped gradient made them invisible in Safari/iPhone. */
-.my-fx .my-display .my-accent{color:var(--my-gold)!important}
-.my-fx .my-display.my-split .my-accent{color:#E0B95F!important}
-@keyframes my-sheen{from{background-position:100% 0}to{background-position:-160% 0}}
-
 /* ---------- Scroll reveal ---------- */
 .my-fx .my-rv{opacity:0;transform:translate3d(0,34px,0);
   transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.16,1,.3,1);transition-delay:var(--my-d,0s)}
@@ -83,5 +78,4 @@
 @media (prefers-reduced-motion:reduce){
   .my-intro,.my-progress,.my-cursor,.my-scrollcue{display:none!important}
   .my-fx .my-rv,.my-fx .my-split .my-wi{opacity:1!important;transform:none!important;transition:none!important}
-  .my-fx .my-display .my-accent{animation:none}
 }

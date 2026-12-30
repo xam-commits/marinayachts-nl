@@ -18,21 +18,13 @@
   }
   function heading(h) {
     if (h.dataset.my) return; h.dataset.my = '1';
-    if (h.closest('.jet-listing-grid__item, header, .elementor-location-header')) return;
+    if (h.closest('.jet-listing-grid__item, header, .elementor-location-header, .elementor-location-footer, .jet-popup')) return;
     var cs = getComputedStyle(h), fs = parseFloat(cs.fontSize);
-    if (fs < (innerWidth < 768 ? 20 : 26)) return;
+    if (fs < (innerWidth < 768 ? 18 : 20)) return;
     h.classList.add('my-display');
     if (fs > 30) h.style.fontSize = Math.round(fs * 0.82) + 'px';
-    var col = rgb(cs.color), words = h.textContent.trim().split(/\s+/);
-    var bg = bgOf(h);
-    if (bg === 'light' && (isGold(col) || lum(col) > 0.7)) h.classList.add('my-on-light');
-    else if (bg !== 'light' && isGold(col)) h.classList.add('my-on-dark');
-    if (words.length > 1 && !/\d/.test(words[words.length - 1]) && h.childNodes.length === 1 && h.firstChild.nodeType === 3) {
-      var t = h.textContent.trim(), cut = t.lastIndexOf(' ');
-      h.textContent = t.slice(0, cut + 1);
-      var s = document.createElement('span'); s.className = 'my-accent'; s.textContent = t.slice(cut + 1);
-      h.appendChild(s);
-    }
+    // one colour per heading: white on dark or on a photo, navy on light
+    h.classList.add(bgOf(h) === 'light' ? 'my-on-light' : 'my-on-dark');
   }
   function button(b) {
     if (b.dataset.my) return; b.dataset.my = '1';
@@ -64,8 +56,26 @@
     });
     document.querySelectorAll('.elementor-invisible').forEach(function (e) { io.observe(e); });
   }
+  // Safari can refuse to autoplay (low power mode, settings): then show the still image, never a play button
+  function videos() {
+    document.querySelectorAll('.elementor-background-video-hosted, .my-clip video').forEach(function (v) {
+      v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', '');
+      var bg = v.classList.contains('elementor-background-video-hosted');
+      function go() {
+        if (!v.currentSrc && !v.src) return;
+        var p = v.play();
+        if (p && p.catch) p.catch(function (e) { if (bg && e.name !== 'AbortError') v.classList.add('my-still-only'); });
+      }
+      v.addEventListener('playing', function () { v.classList.remove('my-still-only'); });
+      v.addEventListener('error', function () { if (bg) v.classList.add('my-still-only'); });
+      v.addEventListener('loadeddata', go);
+      ['touchend', 'click'].forEach(function (t) { document.addEventListener(t, function () { if (v.paused) go(); }, { once: true, passive: true }); });
+      go();
+    });
+  }
   function start() {
     run(document);
+    videos();
     reveal();
     new MutationObserver(function (ms) {
       ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) run(n); }); });
